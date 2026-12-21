@@ -68,6 +68,7 @@ function Install-Copy([string]$Name) {
     New-Item -ItemType Directory -Force -Path $folder | Out-Null
     if (Test-Path -LiteralPath $staging) { Remove-Item -LiteralPath $staging -Recurse -Force }
     Copy-Item -LiteralPath $Source -Destination $staging -Recurse -Force
+    Get-ChildItem -LiteralPath $staging -Recurse -Directory -Force | Where-Object { $_.Name -in 'obj', 'bin' } | Sort-Object { $_.FullName.Length } -Descending | ForEach-Object { Remove-Item -LiteralPath $_.FullName -Recurse -Force -ErrorAction Ignore }
     if ($existing) { Remove-Item -LiteralPath $target -Recurse -Force }
     Move-Item -LiteralPath $staging -Destination $target
     Write-Host "${Name}: $($existing ? 'updated' : 'installed') $target"

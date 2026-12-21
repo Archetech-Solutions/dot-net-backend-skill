@@ -100,3 +100,7 @@ To run one spec:
 > Read context/feature-specs/02-architecture-tests.md, mark it in progress in the progress tracker, and implement it exactly as specified. Run its checks and record the results.
 
 To add work, ask the agent to write a new spec from [the template](context/feature-specs/00-template.md) and read it before you approve it.
+
+## Third-party code
+
+Part of the templates is derived from the Stateless library, which is licensed under Apache 2.0. See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

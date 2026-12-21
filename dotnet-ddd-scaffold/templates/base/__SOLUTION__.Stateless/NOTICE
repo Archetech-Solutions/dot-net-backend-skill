@@ -1,0 +1,9 @@
+This folder contains code derived from Stateless, a state machine library for .NET.
+
+Stateless
+Copyright Nicholas Blumhardt and Stateless contributors
+https://github.com/dotnet-state-machine/stateless
+
+Stateless is licensed under the Apache License, Version 2.0. The full text is in the LICENSE file in this folder.
+
+The source here is based on Stateless but has been modified: the namespaces use the name of the generated solution, and the project file and some code differ from the upstream source. It is not the official release. For that, see the Stateless repository above or the Stateless package on NuGet.

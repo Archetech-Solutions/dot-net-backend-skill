@@ -31,3 +31,4 @@ Update this file after every change that affects a spec's status or records a de
 | 2026-12-21 | The repository is public. No client, employer or internal system names go into any file or commit message. |
 | 2026-12-21 | `templates/` is the source of truth. Template changes are made there directly. |
 | 2026-12-21 | Work is tracked with context files and numbered specs, after [this JavaScript Mastery video](https://www.youtube.com/watch?v=14RP8liACqo). Its UI context file is left out because this repository has no UI. |
+| 2026-12-21 | The Stateless template folder carries the Apache 2.0 licence and a notice. Other shared folders have not been checked for third-party origins. |

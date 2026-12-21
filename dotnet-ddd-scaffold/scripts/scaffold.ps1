@@ -77,6 +77,7 @@ function Copy-Template([string]$Source, [string]$Destination, [hashtable]$Tokens
     # Copies a template tree, expanding tokens in folder names, file names and text content.
     Get-ChildItem -LiteralPath $Source -Recurse -File -Force | ForEach-Object {
         $relative = $_.FullName.Substring($Source.Length).TrimStart('\', '/')
+        if ($relative -match '(^|[\\/])(obj|bin)[\\/]') { return }  # build output, never part of a template
         $target = Join-Path $Destination (Expand-Tokens $relative $Tokens)
         if (Test-Path -LiteralPath $target) { Write-Host "  skip (exists) $target"; return }
         New-Item -ItemType Directory -Force -Path (Split-Path -Parent $target) | Out-Null
