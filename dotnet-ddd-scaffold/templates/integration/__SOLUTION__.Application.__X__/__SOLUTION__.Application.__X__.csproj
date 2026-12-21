@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\__SOLUTION__.Application\__SOLUTION__.Application.csproj" />
+    <ProjectReference Include="..\__SOLUTION__.Core.__X__\__SOLUTION__.Core.__X__.csproj" />
+    <ProjectReference Include="..\__SOLUTION__.Core\__SOLUTION__.Core.csproj" />
+    <ProjectReference Include="..\__SOLUTION__.Infrastructure.__X__\__SOLUTION__.Infrastructure.__X__.csproj" />
+    <ProjectReference Include="..\__SOLUTION__.Infrastructure\__SOLUTION__.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleTo">
+      <_Parameter1>__SOLUTION__.Tests</_Parameter1>
+    </AssemblyAttribute>
+  </ItemGroup>
+
+</Project>

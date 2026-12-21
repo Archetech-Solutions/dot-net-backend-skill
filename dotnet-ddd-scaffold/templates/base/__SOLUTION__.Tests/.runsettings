@@ -1,0 +1,23 @@
+<RunSettings>
+  <DataCollectionRunSettings>
+    <DataCollectors>
+      <DataCollector friendlyName="XPlat code coverage">
+        <Configuration>
+          <Format>json,cobertura</Format>
+          <ExcludeByAttribute>System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverageAttribute</ExcludeByAttribute>
+           <Exclude>
+			   [__SOLUTION__.Api]*,
+			   [__SOLUTION__.Test]*,
+			   [__SOLUTION__.Infrastructure]*Migrations*,
+			   [__SOLUTION__.Infrastructure]*Fake*,
+			   [__SOLUTION__.Infrastructure]*AppDbContext*,
+			   [__SOLUTION__.Infrastructure]*SeedMaster*,
+			   [__SOLUTION__.Infrastructure]*Data.Config.*,
+			   [__SOLUTION__.Infrastructure.IdentityProvider.AzureAd]*
+		   </Exclude> <!-- [Assembly-Filter]Type-Filter -->
+                     
+        </Configuration>
+      </DataCollector>
+    </DataCollectors>
+  </DataCollectionRunSettings>
+</RunSettings>

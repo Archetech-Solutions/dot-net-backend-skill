@@ -1,0 +1,212 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>__TITLE__</title>
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2980b9;
+            --accent-color: #e74c3c;
+            --bg-color: #f8f9fa;
+            --card-color: #ffffff;
+            --text-color: #333333;
+            --text-light: #666666;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 0;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        p.subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background-color: var(--card-color);
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            overflow: hidden;
+        }
+
+            .card:hover {
+                transform: translateY(-8px);
+                box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+            }
+
+        .card-header {
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .swagger {
+            background: linear-gradient(135deg, #43cea2, #185a9d);
+        }
+
+        .redoc {
+            background: linear-gradient(135deg, #ff7e5f, #feb47b);
+        }
+
+        .scalar {
+            background: linear-gradient(135deg, #614385, #516395);
+        }
+
+        .card-body {
+            padding: 24px;
+        }
+
+        .card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+            color: var(--text-color);
+        }
+
+        .card p {
+            color: var(--text-light);
+            margin-bottom: 24px;
+            font-size: 1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.2s ease;
+            text-align: center;
+        }
+
+            .btn:hover {
+                background-color: var(--secondary-color);
+            }
+
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            padding: 20px;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>__TITLE__</h1>
+            <p class="subtitle">Explore and interact with our API using your preferred documentation tool</p>
+        </header>
+
+        <div class="cards">
+            <div class="card">
+                <div class="card-header swagger">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 256 256">
+                        <path fill="#FFF" d="M127.999 249.895c-67.215 0-121.9-54.68-121.9-121.896C6.1 60.782 60.785 6.102 128 6.102c67.214 0 121.899 54.685 121.899 121.9c0 67.214-54.685 121.893-121.9 121.893Z" />
+                        <path fill="#49A32B" d="M127.999 12.202c63.954 0 115.797 51.842 115.797 115.797c0 63.952-51.843 115.795-115.797 115.795c-63.952 0-115.797-51.843-115.797-115.795S64.047 12.202 127.999 12.202m0-12.202C57.419 0 0 57.42 0 127.999s57.42 127.998 127.999 127.998S256 198.577 256 128C256 57.419 198.578 0 127.999 0Z" />
+                        <path fill="#49A32B" d="M80.598 96.738c-.104.646-.325 1.306-.325 1.977c0 20.839-.652 41.665.2 62.491c.319 7.762 6.222 12.313 13.481 9.989a12.878 12.878 0 0 0 8.594-12.312c.319-9.669.2-19.355.2-29.03v-1.085a3.953 3.953 0 0 1 1.96.849a34.257 34.257 0 0 0 36.484 3.367c11.224-5.604 17.845-15.361 19.139-27.685c1.294-12.324-2.745-23.167-12.406-31.241c-9.668-8.075-21.087-9.669-32.917-5.31c-12.1 4.516-19.355 13.792-22.8 26.091c-1.176 4.223-1.67 8.607-2.504 12.899Zm54.36-5.304c.022-.044.376-.66.728-1.34c3.541-6.834 12.307-9.49 19.762-5.998c7.456 3.491 10.798 12.094 7.424 19.235c-3.374 7.142-11.719 10.557-19.354 7.927c-7.998-2.745-10.798-9.989-8.56-19.825Z" />
+                        <path fill="#49A32B" d="M161.461 144.56c0 3.101-.298 6.28.088 9.368c.918 7.337 8.287 11.518 15.1 8.368c3.798-1.775 6.248-5.86 6.274-10.657c.088-15.8.088-31.598 0-47.395c-.026-4.798-2.476-8.882-6.274-10.658c-6.813-3.15-14.182 1.031-15.1 8.369c-.386 3.088-.088 6.266-.088 9.368v33.237Z" />
+                    </svg>
+                </div>
+                <div class="card-body">
+                    <h3>Swagger UI</h3>
+                    <p>Interactive API documentation with request builder and testing capabilities. Perfect for developers who want to try out API endpoints.</p>
+                    <a href="/swagger" class="btn">Open Swagger UI</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header redoc">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 85 85">
+                        <path fill="#FFF" d="M30.912 40.97c4.087 0 7.42 3.276 7.42 7.297c0 4.02-3.333 7.296-7.42 7.296s-7.42-3.275-7.42-7.296s3.333-7.296 7.42-7.296Zm23.168 0c4.087 0 7.42 3.276 7.42 7.297c0 4.02-3.333 7.296-7.42 7.296s-7.42-3.275-7.42-7.296s3.333-7.296 7.42-7.296ZM42.496 18c14.385 0 26.18 11.558 26.664 25.994H69.16C68.676 34.24 56.88 22.682 42.496 22.682c-14.385 0-26.18 11.558-26.663 25.994h-.001v7.591h.18C16.673 70.642 28.333 82 42.496 82c10.887 0 20.574-6.593 24.623-16.814h4.956C67.87 76.795 56.095 85 42.496 85C26.9 85 14.133 72.266 14.133 56.678v-7.59C14.133 33.5 26.9 18 42.496 18Z" />
+                    </svg>
+                </div>
+                <div class="card-body">
+                    <h3>ReDoc Documentation</h3>
+                    <p>Clean, responsive and user-friendly API reference documentation. Ideal for exploring your API structure and available endpoints.</p>
+                    <a href="/api-documentation" class="btn">View ReDoc Docs</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header scalar">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 190 190">
+                        <path fill="#FFF" d="M56.7 121.4c3.5-1.5 7.5-.6 10.1 2c.3.3.6.6.9.9l22.3 26.8c.9 1.1 2.8 1.1 3.7 0l23.2-27.9c2.5-3 6.7-4 10.3-2.3c4.2 1.9 6 6.8 4.1 11c-.3.8-.8 1.5-1.3 2.1l-30.1 36.3c-4.7 5.7-13.1 5.7-17.8 0l-29.1-35c-2.8-3.5-2.3-8.6 1.2-11.4c.8-.6 1.6-1.1 2.5-1.5zM89.7.2c-.9-.2-1.8-.2-2.8-.2C61 0 36.4 10.7 19.7 29.4c-1.1 1.2-1.1 3.1.2 4.2c.9.8 2.2.9 3.2.4l28.6-12.1c4.5-1.9 9.7.1 11.6 4.6c1.9 4.5-.1 9.7-4.6 11.6c-.8.3-1.6.5-2.4.6L27.9 46C8.9 51.2-2.9 70.6 2.3 89.6c.9 3.2 2.2 6.3 3.9 9.1c.5 1 1.8.7 2.3-.1l15.9-26.7c2.5-4.2 7.9-5.6 12.1-3.1s5.6 7.9 3.1 12.1c-.4.7-.9 1.4-1.5 1.9L21.7 95.6c-1.1 1.1-1.2 2.9-.1 4.1c14.7 16.3 35.8 25.5 57.9 25.2c1.3 0 2.6-.1 3.9-.2c.4 0 .7-.3.8-.6c.3-1 .2-2.2-.5-3L57.5 87.6c-2.9-3.5-2.4-8.6 1.1-11.5c3.5-2.9 8.6-2.4 11.5 1.1c.6.7 1 1.4 1.3 2.2l21.6 55.8c.2.4.6.6 1 .6h.2c.5-.1.9-.5.9-1v-83c0-4.5 3.7-8.2 8.2-8.2c4.5 0 8.2 3.7 8.2 8.2c0 .8-.1 1.6-.3 2.4l-7.4 34.9c-.2 1 .4 2 1.4 2.2c.2 0 .3.1.5.1h5.8c.7 0 1.3-.5 1.5-1.1l12.8-54.4c1.1-4.6 5.8-7.4 10.4-6.3c4.6 1.1 7.4 5.8 6.3 10.4c-.2.8-.5 1.6-.9 2.4l-12.9 23.6c-.5 1-.2 2.2.7 2.8c.3.2.6.3 1 .3h12.1c.7 0 1.4-.4 1.8-1c14.7-25.5 5.9-58.2-19.7-72.9c-16.8-9.7-34.9-11.5-50.3-6.7z" />
+                    </svg>
+                </div>
+                <div class="card-body">
+                    <h3>Scalar API Playground</h3>
+                    <p>Modern, interactive API documentation playground with a focus on developer experience. Test endpoints with advanced request building tools.</p>
+                    <a href="/scalar-api-play-ground" class="btn">Launch Scalar Playground</a>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; __YEAR__ __TITLE__. All rights reserved.</p>
+        </footer>
+    </div>
+</body>
+</html>

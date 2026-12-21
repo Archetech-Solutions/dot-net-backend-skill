@@ -1,0 +1,24 @@
+﻿Intial
+Implimenting Views and seed data combined
+
+using __SOLUTION__.Infrastructure.Data.Helpers;
+
+/// <inheritdoc />
+    public partial class SeedandViews : Migration
+    {
+        /// <inheritdoc />
+        protected override void Up(MigrationBuilder migrationBuilder)
+        {
+            migrationBuilder.SqlFromScript<Data.Constants.MigrationConstants.Views.AuditLogEntry>(Data.Constants.MigrationConstants.Views.AuditLogEntry.AuditLogEntryFull);
+            migrationBuilder.SqlFromScript<Data.Constants.MigrationConstants.Views.User>(Data.Constants.MigrationConstants.Views.User.UserIncludeRole);
+            
+            migrationBuilder.SqlFromScript<Data.Constants.MigrationConstants.MasterSeedData.Scripts>(Data.Constants.MigrationConstants.MasterSeedData.Scripts.Users);
+        }
+
+        /// <inheritdoc />
+        protected override void Down(MigrationBuilder migrationBuilder)
+        {
+            migrationBuilder.DropView(Data.Constants.MigrationConstants.Views.AuditLogEntry.AuditLogEntryFull);
+            migrationBuilder.DropView(Data.Constants.MigrationConstants.Views.User.UserIncludeRole);
+        }
+    }
