@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+# CodeRabbit reviews only the default branch unless the other base branches are listed here.
+# The entries are regular expressions, so they are anchored to match only these exact names.
+# It reviews and comments. It can't merge or push, and no check from it is required.
+reviews:
+  auto_review:
+    enabled: true
+    base_branches:
+      - ^dev$
+      - ^uat$
+      - ^main$
