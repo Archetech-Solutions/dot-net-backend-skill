@@ -1,5 +1,15 @@
 # AI workflow rules
 
+## Branches
+
+| Branch | Accepts pull requests from | Direct push |
+|---|---|---|
+| `main` | `uat` only | Not allowed, for anyone |
+| `uat` | `dev` only | Not allowed, for anyone |
+| `dev` | Any branch in this repository | Not allowed, for anyone |
+
+Work on a branch cut from `dev`, open a pull request into `dev`, then promote with a pull request from `dev` to `uat` and from `uat` to `main`. The `check-source-branch` check enforces the sources, and every pull request needs it to pass. Nothing is deployed from these branches by hand.
+
 ## One unit at a time
 
 1. Read the progress tracker and the current spec.

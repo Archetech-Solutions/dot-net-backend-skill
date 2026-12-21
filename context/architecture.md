@@ -23,4 +23,5 @@
 - No secrets, personal details, client names or machine paths are committed. Private working files go in `.local/`, which git ignores.
 - Files keep their exact bytes. `.gitattributes` turns off line-ending conversion because the templates mix LF and CRLF.
 - The Stateless template folder keeps its `LICENSE` and `NOTICE` files, because the code is derived from an Apache 2.0 library.
+- `main`, `uat` and `dev` are protected. `.github/workflows/branch-flow.yml` rejects a pull request from the wrong source branch. See `ai-workflow-rules.md`.
 - The installer replaces only a folder it can identify as this skill.

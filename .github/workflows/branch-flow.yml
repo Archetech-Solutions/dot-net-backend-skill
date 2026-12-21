@@ -1,0 +1,32 @@
+name: Branch flow
+
+on:
+  pull_request:
+    branches: [main, uat, dev]
+
+permissions:
+  contents: read
+
+jobs:
+  check-source-branch:
+    name: check-source-branch
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check where the pull request comes from
+        env:
+          BASE: ${{ github.base_ref }}
+          HEAD: ${{ github.head_ref }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          THIS_REPO: ${{ github.repository }}
+        run: |
+          if [ "$HEAD_REPO" != "$THIS_REPO" ]; then
+            echo "Pull requests from forks are not allowed."; exit 1
+          fi
+          case "$BASE" in
+            main) allowed="uat" ;;
+            uat)  allowed="dev" ;;
+            *)    exit 0 ;;
+          esac
+          if [ "$HEAD" != "$allowed" ]; then
+            echo "Pull requests into '$BASE' must come from '$allowed', not '$HEAD'."; exit 1
+          fi
