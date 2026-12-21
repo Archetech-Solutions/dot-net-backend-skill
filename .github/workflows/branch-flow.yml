@@ -1,10 +1,16 @@
 name: Branch flow
 
-# pull_request_target runs this file as it is on the base branch, so a pull request
-# can't change the check it is judged by. The job never checks out or runs pull request code.
+# dev takes a pull request from any branch, so that part of the check is safe to run from
+# the pull request's own copy of this file: tampering with it cannot grant a bypass dev
+# does not already allow. uat and main take a pull request from one specific branch only,
+# so that check runs from the base branch's own copy, with pull_request_target, which a
+# pull request cannot edit and which never checks out or runs the pull request's code.
 on:
+  pull_request:
+    branches: [dev]
+    types: [opened, reopened, synchronize, edited]
   pull_request_target:
-    branches: [main, uat, dev]
+    branches: [uat, main]
     types: [opened, reopened, synchronize, edited]
 
 permissions:
