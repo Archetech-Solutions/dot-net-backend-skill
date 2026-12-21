@@ -1,15 +1,25 @@
 name: Branch flow
 
+# dev takes a pull request from any branch, so that part of the check is safe to run from
+# the pull request's own copy of this file: tampering with it cannot grant a bypass dev
+# does not already allow. uat and main take a pull request from one specific branch only,
+# so that check runs from the base branch's own copy, with pull_request_target, which a
+# pull request cannot edit and which never checks out or runs the pull request's code.
 on:
   pull_request:
-    branches: [main, uat, dev]
+    branches: [dev]
+    types: [opened, reopened, synchronize, edited]
+  pull_request_target:
+    branches: [uat, main]
+    types: [opened, reopened, synchronize, edited]
 
 permissions:
   contents: read
 
 jobs:
   check-source-branch:
-    name: check-source-branch
+    # The target branch is part of the name so a pass for one branch can't count for another.
+    name: check-source-branch (${{ github.base_ref }})
     runs-on: ubuntu-latest
     steps:
       - name: Check where the pull request comes from
