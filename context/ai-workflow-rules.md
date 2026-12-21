@@ -8,7 +8,14 @@
 | `uat` | `dev` only | Not allowed, for anyone |
 | `dev` | Any branch in this repository | Not allowed, for anyone |
 
-Work on a branch cut from `dev`, open a pull request into `dev`, then promote with a pull request from `dev` to `uat` and from `uat` to `main`. The `check-source-branch` check enforces the sources, and every pull request needs it to pass. Nothing is deployed from these branches by hand.
+Every change goes the same way, whatever its size, and that includes documentation and tracker updates:
+
+1. Create a branch from `dev` and make the change there.
+2. Open a pull request from that branch into `dev`.
+3. After it is merged, open a pull request from `dev` into `uat`.
+4. After that is merged, open a pull request from `uat` into `main`.
+
+Only the repository owner, `neogiftdeveloper`, merges. Agents and everyone else open pull requests and stop there. An agent never pushes to `main`, `uat` or `dev`, never merges, and never changes the branch protection rules without the owner saying so in the conversation. If a pull request is blocked, tell the owner what blocks it and wait. The `check-source-branch` check enforces the sources, and every pull request needs it to pass. Nothing is deployed from these branches by hand.
 
 ## One unit at a time
 
